@@ -43,7 +43,7 @@ function Index() {
       <Gallery />
       <Reels />
       <Experiences />
-      <Booking />
+      
       <Testimonials />
       <Location />
       <Footer />
