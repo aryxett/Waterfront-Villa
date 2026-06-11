@@ -5,14 +5,18 @@ import g5 from "@/assets/gallery-5.png.asset.json";
 import g6 from "@/assets/gallery-6.png.asset.json";
 import g7 from "@/assets/gallery-7.png.asset.json";
 import g8 from "@/assets/gallery-8.png.asset.json";
+import g16 from "@/assets/gallery-16.png.asset.json";
+import g17 from "@/assets/gallery-17.png.asset.json";
 
 const images = [
   { src: g3.url, caption: "Villa & lake at dusk", tall: true },
+  { src: g16.url, caption: "Living lounge" },
+  { src: g17.url, caption: "Infinity pool view" },
   { src: g4.url, caption: "Master bedroom" },
-  { src: g5.url, caption: "Lakeview terrace" },
-  { src: g6.url, caption: "Game zone" },
   { src: g8.url, caption: "Villa by night" },
   { src: g7.url, caption: "Private lawn" },
+  { src: g6.url, caption: "Game zone" },
+  { src: g5.url, caption: "Lakeview terrace" },
 ];
 
 export function Gallery() {
