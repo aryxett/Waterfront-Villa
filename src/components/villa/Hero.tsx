@@ -103,7 +103,9 @@ export function Hero() {
           className="mt-12 flex flex-col items-center gap-4 sm:flex-row"
         >
           <a
-            href="#booking"
+            href="https://wa.me/918007002000?text=Hi%2C%20I'd%20like%20to%20reserve%20a%20stay%20at%20Waterfront%20Villa."
+            target="_blank"
+            rel="noreferrer"
             className="group relative inline-flex items-center gap-3 bg-gold px-8 py-4 text-[0.72rem] uppercase tracking-[0.25em] text-deep transition-all hover:bg-[var(--gold-light)] hover:shadow-[0_20px_40px_-15px_var(--gold-glow)]"
           >
             Reserve Your Stay
