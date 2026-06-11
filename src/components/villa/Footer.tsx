@@ -2,15 +2,31 @@ export function Footer() {
   const cols = [
     {
       title: "Navigate",
-      links: ["About", "Amenities", "Gallery", "Experiences", "Location"],
+      links: [
+        { label: "About", href: "#about" },
+        { label: "Amenities", href: "#amenities" },
+        { label: "Gallery", href: "#gallery" },
+        { label: "Experiences", href: "#experiences" },
+        { label: "Location", href: "#location" },
+      ],
     },
     {
       title: "Amenities",
-      links: ["Infinity Pool", "Private Lawn", "Bonfire", "Game Zone", "Terrace"],
+      links: [
+        { label: "Infinity Pool", href: "#amenities" },
+        { label: "Private Lawn", href: "#amenities" },
+        { label: "Bonfire", href: "#amenities" },
+        { label: "Game Zone", href: "#amenities" },
+        { label: "Terrace", href: "#amenities" },
+      ],
     },
     {
       title: "Contact",
-      links: ["8007002000", "@waterfront.villa", "Pawna Lake, Lonavala"],
+      links: [
+        { label: "8007002000", href: "tel:8007002000" },
+        { label: "@waterfront.villa", href: "https://instagram.com/waterfront.villa" },
+        { label: "Pawna Lake, Lonavala", href: "#location" },
+      ],
     },
   ];
 
@@ -32,8 +48,13 @@ export function Footer() {
               <div className="label mb-5">{c.title}</div>
               <ul className="space-y-3 text-sm text-foreground/70">
                 {c.links.map((l) => (
-                  <li key={l} className="hover:text-gold transition-colors cursor-pointer">
-                    {l}
+                  <li key={l.label}>
+                    <a
+                      href={l.href}
+                      className="hover:text-gold transition-colors cursor-pointer"
+                    >
+                      {l.label}
+                    </a>
                   </li>
                 ))}
               </ul>
