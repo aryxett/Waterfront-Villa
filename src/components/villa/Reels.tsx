@@ -47,7 +47,9 @@ export function Reels() {
   const scrollBy = (dir: 1 | -1) => {
     const el = stripRef.current;
     if (!el) return;
-    el.scrollBy({ left: dir * 440, behavior: "smooth" });
+    const firstCard = el.querySelector<HTMLElement>('[data-reel-card]');
+    const step = firstCard ? firstCard.offsetWidth + 20 : 260;
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
   };
 
   return (
