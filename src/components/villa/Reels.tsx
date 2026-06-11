@@ -2,51 +2,17 @@ import { motion } from "framer-motion";
 import { Play, Instagram, ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef, useState, type MouseEvent } from "react";
 import reel1 from "@/assets/reel-1.mp4.asset.json";
+import reel2 from "@/assets/reel-2.mp4.asset.json";
+import reel3 from "@/assets/reel-3.mp4.asset.json";
+import reel4 from "@/assets/reel-4.mp4.asset.json";
+import reel5 from "@/assets/reel-5.mp4.asset.json";
 
 const reels = [
-  {
-    id: 1,
-    title: "Sunset at Pawna Lake",
-    views: "24K",
-    video: reel1.url,
-    thumbnail:
-      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80",
-  },
-  {
-    id: 2,
-    title: "Infinity Pool Mornings",
-    views: "18K",
-    thumbnail:
-      "https://images.unsplash.com/photo-1615571022219-eb45cf7faa9d?w=600&q=80",
-  },
-  {
-    id: 3,
-    title: "Bonfire Nights",
-    views: "31K",
-    thumbnail:
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=80",
-  },
-  {
-    id: 4,
-    title: "The Villa Tour",
-    views: "45K",
-    thumbnail:
-      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=80",
-  },
-  {
-    id: 5,
-    title: "Terrace Views",
-    views: "12K",
-    thumbnail:
-      "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600&q=80",
-  },
-  {
-    id: 6,
-    title: "Lakeside Dinners",
-    views: "9K",
-    thumbnail:
-      "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=600&q=80",
-  },
+  { id: 1, title: "Sunset at Pawna Lake", views: "24K", video: reel1.url },
+  { id: 2, title: "Infinity Pool Mornings", views: "18K", video: reel2.url },
+  { id: 3, title: "Bonfire Nights", views: "31K", video: reel3.url },
+  { id: 4, title: "The Villa Tour", views: "45K", video: reel4.url },
+  { id: 5, title: "Terrace Views", views: "12K", video: reel5.url },
 ];
 
 export function Reels() {
@@ -151,24 +117,14 @@ export function Reels() {
               if (drag.current.moved) e.preventDefault();
             }}
           >
-            {r.video ? (
-              <video
-                src={r.video}
-                poster={r.thumbnail}
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110 select-none pointer-events-none"
-              />
-            ) : (
-              <img
-                src={r.thumbnail}
-                alt={r.title}
-                draggable={false}
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110 select-none"
-              />
-            )}
+            <video
+              src={r.video}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110 select-none pointer-events-none"
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-deep via-deep/20 to-deep/30" />
 
             {/* Play button */}
