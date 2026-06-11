@@ -1,12 +1,18 @@
 import { motion } from "framer-motion";
-import heroAsset from "@/assets/villa-hero.png.asset.json";
+import g3 from "@/assets/gallery-3.png.asset.json";
+import g4 from "@/assets/gallery-4.png.asset.json";
+import g5 from "@/assets/gallery-5.png.asset.json";
+import g6 from "@/assets/gallery-6.png.asset.json";
+import g7 from "@/assets/gallery-7.png.asset.json";
+import g8 from "@/assets/gallery-8.png.asset.json";
 
 const images = [
-  { src: heroAsset.url, caption: "The villa at twilight", tall: true },
-  { src: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80", caption: "Lakefront infinity pool" },
-  { src: "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=80", caption: "Pawna at golden hour" },
-  { src: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=800&q=80", caption: "Interior warmth" },
-  { src: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80", caption: "Bonfire evenings" },
+  { src: g3.url, caption: "Villa & lake at dusk", tall: true },
+  { src: g4.url, caption: "Master bedroom" },
+  { src: g5.url, caption: "Lakeview terrace" },
+  { src: g6.url, caption: "Game zone" },
+  { src: g8.url, caption: "Villa by night" },
+  { src: g7.url, caption: "Private lawn" },
 ];
 
 export function Gallery() {
