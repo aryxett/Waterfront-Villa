@@ -47,7 +47,9 @@ export function Reels() {
   const scrollBy = (dir: 1 | -1) => {
     const el = stripRef.current;
     if (!el) return;
-    el.scrollBy({ left: dir * 440, behavior: "smooth" });
+    const firstCard = el.querySelector<HTMLElement>('[data-reel-card]');
+    const step = firstCard ? firstCard.offsetWidth + 20 : 260;
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
   };
 
   return (
@@ -92,7 +94,7 @@ export function Reels() {
         onMouseLeave={onUp}
         className="flex gap-5 overflow-x-auto px-6 lg:px-10 pb-4"
         style={{
-          scrollSnapType: "x mandatory",
+          scrollSnapType: "x proximity",
           scrollbarWidth: "none",
           cursor: grabbing ? "grabbing" : "grab",
           paddingLeft: "max(1.5rem, calc((100vw - 80rem) / 2 + 2.5rem))",
@@ -106,6 +108,7 @@ export function Reels() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.7, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+            data-reel-card
             className="group relative shrink-0 overflow-hidden"
             style={{
               width: "min(72vw, 240px)",
