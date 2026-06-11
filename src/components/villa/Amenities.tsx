@@ -32,7 +32,16 @@ export function Amenities() {
               className="group relative overflow-hidden border-b border-r border-border bg-deep-2 p-10 transition-colors hover:bg-surface"
             >
               <span className="absolute left-0 top-0 h-full w-[2px] origin-top scale-y-0 bg-gold transition-transform duration-500 group-hover:scale-y-100" />
-              <item.icon className="text-gold mb-6" size={32} strokeWidth={1} />
+              <motion.div
+                className="mb-6 inline-block origin-bottom text-gold"
+                whileHover={{
+                  rotate: [0, -12, 10, -8, 6, -4, 0],
+                  y: [0, -4, 2, -2, 1, 0],
+                  transition: { duration: 1.1, ease: "easeInOut" },
+                }}
+              >
+                <item.icon size={32} strokeWidth={1} />
+              </motion.div>
               <h3 className="font-display text-2xl text-foreground">{item.title}</h3>
               <p className="mt-3 font-display italic text-foreground/55 text-[1.05rem]">
                 {item.line}
