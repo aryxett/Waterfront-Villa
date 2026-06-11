@@ -1,29 +1,51 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Navbar } from "@/components/villa/Navbar";
+import { Hero } from "@/components/villa/Hero";
+import { Stats } from "@/components/villa/Stats";
+import { About } from "@/components/villa/About";
+import { Amenities } from "@/components/villa/Amenities";
+import { Gallery } from "@/components/villa/Gallery";
+import { Experiences } from "@/components/villa/Experiences";
+import { Booking } from "@/components/villa/Booking";
+import { Testimonials } from "@/components/villa/Testimonials";
+import { Location } from "@/components/villa/Location";
+import { Footer } from "@/components/villa/Footer";
+import { FloatingCTA } from "@/components/villa/FloatingCTA";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "Waterfront Villa — Where the Lake Meets Luxury" },
+      {
+        name: "description",
+        content:
+          "A private lakeview villa at Pawna Lake, Lonavala. Infinity pool, sunset views, and quiet luxury — two hours from Mumbai.",
+      },
+      { property: "og:title", content: "Waterfront Villa — Pawna Lake, Lonavala" },
+      {
+        property: "og:description",
+        content: "A private lakeview villa crafted for those who seek more than a stay.",
+      },
     ],
   }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="bg-deep text-foreground">
+      <Navbar />
+      <Hero />
+      <Stats />
+      <About />
+      <Amenities />
+      <Gallery />
+      <Experiences />
+      <Booking />
+      <Testimonials />
+      <Location />
+      <Footer />
+      <FloatingCTA />
+    </main>
   );
 }
