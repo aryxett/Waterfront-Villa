@@ -1,4 +1,4 @@
-import { animate, useInView, useMotionValue, useTransform } from "framer-motion";
+import { animate, motion, useInView, useMotionValue, useTransform } from "framer-motion";
 import { useEffect, useRef } from "react";
 
 const stats = [
@@ -9,12 +9,18 @@ const stats = [
 ];
 
 export function Stats() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(containerRef, { once: true, margin: "-80px" });
+
   return (
-    <section className="border-y border-border bg-surface">
+    <section ref={containerRef} className="border-y border-border bg-surface">
       <div className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4">
         {stats.map((s, i) => (
-          <div
+          <motion.div
             key={i}
+            initial={{ opacity: 0, y: 30 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }}
             className={`px-6 py-10 text-center lg:py-14 ${
               i > 0 ? "lg:border-l border-border" : ""
             } ${i === 1 ? "border-l border-border lg:border-l" : ""} ${
@@ -31,7 +37,7 @@ export function Stats() {
             <div className="mt-3 text-[0.65rem] uppercase tracking-[0.28em] text-foreground/55">
               {s.label}
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </section>
