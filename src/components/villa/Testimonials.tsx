@@ -3,16 +3,16 @@ import { Star } from "lucide-react";
 
 const reviews = [
   {
-    q: "Woke up to the lake right outside the window. The infinity pool at sunrise is something I'll never forget.",
-    a: "Aditya M. · Mumbai",
+    q: "One of the best views in lonavla. Neat and clean place.. the staff (neelam and kailash) was smiling and always helpful.. the play area for kids was great.. we had a great family weekend there. We'll surely go back soon.",
+    a: "Urvi Goradia · Local Guide",
   },
   {
-    q: "Celebrated our anniversary here and it exceeded every expectation. The sunset views are unreal.",
-    a: "Priya & Rohan · Pune",
+    q: "Amazing place, beautiful views. Had lots for fun and a wonderful time. Food and hospitality was superb. Game section also nice.",
+    a: "Y M · Google Review",
   },
   {
-    q: "Perfect for a group getaway. Bonfire, pool, game zone — a night to remember.",
-    a: "Sameer K. · Nashik",
+    q: "Thankyou full team n staff of waterfront villa for making my stay a memorable day with my closed ones. Food was great, staff was very helpful n view n climate in villa was just u say cheery on cake. Thumbs up to it will visit again.",
+    a: "Nitin Makhija · Google Review",
   },
 ];
 
