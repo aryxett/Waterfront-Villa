@@ -108,6 +108,7 @@ export function Reels() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.7, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+            data-reel-card
             className="group relative shrink-0 overflow-hidden"
             style={{
               width: "min(72vw, 240px)",
