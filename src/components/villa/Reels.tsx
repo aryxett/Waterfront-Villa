@@ -94,7 +94,7 @@ export function Reels() {
         onMouseLeave={onUp}
         className="flex gap-5 overflow-x-auto px-6 lg:px-10 pb-4"
         style={{
-          scrollSnapType: "x mandatory",
+          scrollSnapType: "x proximity",
           scrollbarWidth: "none",
           cursor: grabbing ? "grabbing" : "grab",
           paddingLeft: "max(1.5rem, calc((100vw - 80rem) / 2 + 2.5rem))",
