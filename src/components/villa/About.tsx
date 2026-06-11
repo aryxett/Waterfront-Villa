@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import heroAsset from "@/assets/villa-hero.png.asset.json";
+import nightAsset from "@/assets/gallery-8.png.asset.json";
 
 const pills = [
   "Infinity Pool",
@@ -35,8 +36,8 @@ export function About() {
             className="absolute -bottom-12 -right-6 w-[55%] aspect-[4/5] overflow-hidden border-[6px] border-deep hidden md:block"
           >
             <img
-              src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=600&q=80"
-              alt="Lake at sunset"
+              src={nightAsset.url}
+              alt="Villa illuminated at night"
               className="h-full w-full object-cover"
             />
           </div>
