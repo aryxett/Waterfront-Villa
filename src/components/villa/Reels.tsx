@@ -151,12 +151,24 @@ export function Reels() {
               if (drag.current.moved) e.preventDefault();
             }}
           >
-            <img
-              src={r.thumbnail}
-              alt={r.title}
-              draggable={false}
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110 select-none"
-            />
+            {r.video ? (
+              <video
+                src={r.video}
+                poster={r.thumbnail}
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110 select-none pointer-events-none"
+              />
+            ) : (
+              <img
+                src={r.thumbnail}
+                alt={r.title}
+                draggable={false}
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110 select-none"
+              />
+            )}
             <div className="absolute inset-0 bg-gradient-to-t from-deep via-deep/20 to-deep/30" />
 
             {/* Play button */}
