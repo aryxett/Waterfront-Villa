@@ -1,12 +1,14 @@
 import { motion } from "framer-motion";
 import { Play, Instagram, ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef, useState, type MouseEvent } from "react";
+import reel1 from "@/assets/reel-1.mp4.asset.json";
 
 const reels = [
   {
     id: 1,
     title: "Sunset at Pawna Lake",
     views: "24K",
+    video: reel1.url,
     thumbnail:
       "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80",
   },
