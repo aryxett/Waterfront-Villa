@@ -11,16 +11,6 @@ export function Footer() {
       ],
     },
     {
-      title: "Amenities",
-      links: [
-        { label: "Infinity Pool", href: "#amenities" },
-        { label: "Private Lawn", href: "#amenities" },
-        { label: "Bonfire", href: "#amenities" },
-        { label: "Game Zone", href: "#amenities" },
-        { label: "Terrace", href: "#amenities" },
-      ],
-    },
-    {
       title: "Contact",
       links: [
         { label: "8007002000", href: "tel:8007002000" },
