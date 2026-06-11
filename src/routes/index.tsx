@@ -7,7 +7,7 @@ import { Amenities } from "@/components/villa/Amenities";
 import { Gallery } from "@/components/villa/Gallery";
 import { Reels } from "@/components/villa/Reels";
 import { Experiences } from "@/components/villa/Experiences";
-import { Booking } from "@/components/villa/Booking";
+
 import { Testimonials } from "@/components/villa/Testimonials";
 import { Location } from "@/components/villa/Location";
 import { Footer } from "@/components/villa/Footer";
