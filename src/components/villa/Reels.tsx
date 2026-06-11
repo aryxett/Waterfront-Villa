@@ -1,12 +1,14 @@
 import { motion } from "framer-motion";
 import { Play, Instagram, ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef, useState, type MouseEvent } from "react";
+import reel1 from "@/assets/reel-1.mp4.asset.json";
 
 const reels = [
   {
     id: 1,
     title: "Sunset at Pawna Lake",
     views: "24K",
+    video: reel1.url,
     thumbnail:
       "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80",
   },
@@ -149,12 +151,24 @@ export function Reels() {
               if (drag.current.moved) e.preventDefault();
             }}
           >
-            <img
-              src={r.thumbnail}
-              alt={r.title}
-              draggable={false}
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110 select-none"
-            />
+            {r.video ? (
+              <video
+                src={r.video}
+                poster={r.thumbnail}
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110 select-none pointer-events-none"
+              />
+            ) : (
+              <img
+                src={r.thumbnail}
+                alt={r.title}
+                draggable={false}
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110 select-none"
+              />
+            )}
             <div className="absolute inset-0 bg-gradient-to-t from-deep via-deep/20 to-deep/30" />
 
             {/* Play button */}
