@@ -8,11 +8,11 @@ import reel4 from "@/assets/reel-4.mp4.asset.json";
 import reel5 from "@/assets/reel-5.mp4.asset.json";
 
 const reels = [
-  { id: 1, title: "Sunset at Pawna Lake", views: "24K", video: reel1.url },
-  { id: 2, title: "Infinity Pool Mornings", views: "18K", video: reel2.url },
-  { id: 3, title: "Bonfire Nights", views: "31K", video: reel3.url },
-  { id: 4, title: "The Villa Tour", views: "45K", video: reel4.url },
-  { id: 5, title: "Terrace Views", views: "12K", video: reel5.url },
+  { id: 1, title: "3 Reasons to Book Waterfront", views: "24K", video: reel1.url },
+  { id: 2, title: "Looking for the Right Villa in Lonavala?", views: "18K", video: reel2.url },
+  { id: 3, title: "POV: The Perfect Luxury Staycation", views: "31K", video: reel3.url },
+  { id: 4, title: "Villa Nights at Pawna", views: "45K", video: reel4.url },
+  { id: 5, title: "Tired? You Need a Break.", views: "12K", video: reel5.url },
 ];
 
 export function Reels() {
