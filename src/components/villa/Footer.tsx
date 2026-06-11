@@ -48,8 +48,13 @@ export function Footer() {
               <div className="label mb-5">{c.title}</div>
               <ul className="space-y-3 text-sm text-foreground/70">
                 {c.links.map((l) => (
-                  <li key={l} className="hover:text-gold transition-colors cursor-pointer">
-                    {l}
+                  <li key={l.label}>
+                    <a
+                      href={l.href}
+                      className="hover:text-gold transition-colors cursor-pointer"
+                    >
+                      {l.label}
+                    </a>
                   </li>
                 ))}
               </ul>
