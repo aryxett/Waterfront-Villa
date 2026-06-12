@@ -13,6 +13,7 @@ import { Testimonials } from "@/components/villa/Testimonials";
 import { Location } from "@/components/villa/Location";
 import { Footer } from "@/components/villa/Footer";
 import { FloatingCTA } from "@/components/villa/FloatingCTA";
+import heroAsset from "@/assets/villa-hero.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,6 +28,30 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content: "A private lakeview villa crafted for those who seek more than a stay.",
+      },
+      { property: "og:url", content: "/" },
+      { property: "og:image", content: heroAsset.url },
+      { name: "twitter:image", content: heroAsset.url },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "LodgingBusiness",
+          name: "Waterfront Villa by Aashiyaanaa",
+          description:
+            "A private lakeview villa at Pawna Lake, Lonavala with infinity pool and sunset views.",
+          image: heroAsset.url,
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Lonavala",
+            addressRegion: "Maharashtra",
+            addressCountry: "IN",
+          },
+          areaServed: "Pawna Lake, Lonavala",
+        }),
       },
     ],
   }),
