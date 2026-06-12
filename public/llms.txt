@@ -1,7 +1,26 @@
 # Waterfront Villa
 
-> A private lakeview villa at Pawna Lake, Lonavala — infinity pool, sunset views, and quiet luxury two hours from Mumbai.
+> Waterfront Villa is a private luxury lakeview villa at Pawna Lake, Lonavala, Maharashtra. Two hours from Mumbai and Pune. Features an infinity pool overlooking the lake, sunset views, private lawn, terrace lounge, game zone, kids play area, and premium interiors. Ideal for weekend getaways, family stays, and small group celebrations.
+
+## Location
+
+- Pawna Lake, Lonavala, Maharashtra, India (410406)
+- ~2 hours from Mumbai by road
+- ~1 hour from Pune by road
+
+## Amenities
+
+- Infinity pool with lake view
+- Private lawn
+- Terrace lounge with 360° nature views
+- Indoor game zone
+- Kids play area
+- Premium interiors
 
 ## Pages
 
-- [Home](/): Overview of the villa, amenities, gallery, experiences, and booking.
+- [Home](/): Overview, amenities, gallery, experiences, booking, and location.
+
+## Booking
+
+Reservations via WhatsApp: +91 80070 02000

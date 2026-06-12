@@ -77,9 +77,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: "#0a0f0d" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { name: "author", content: "Waterfront Villa" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Waterfront Villa" },
+      { property: "og:locale", content: "en_IN" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:site", content: "@waterfrontvilla" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
