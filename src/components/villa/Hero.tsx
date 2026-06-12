@@ -58,7 +58,7 @@ export function Hero() {
           initial={{ opacity: 0, letterSpacing: "0.1em" }}
           animate={{ opacity: 1, letterSpacing: "0.32em" }}
           transition={{ duration: 1.4, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-8 flex items-center gap-4 text-[0.65rem] uppercase text-gold"
+          className="mb-8 flex items-center gap-4 text-[0.65rem] font-bold uppercase text-gold"
         >
           <span className="h-px w-8 bg-gold/60" />
           <span>Pawna Lake · Lonavala · Maharashtra</span>
@@ -66,11 +66,11 @@ export function Hero() {
         </motion.div>
 
         <h1
-          className="font-display text-foreground"
+          className="font-display font-bold text-foreground"
           style={{
             fontSize: "clamp(3.2rem, 8vw, 7.5rem)",
             lineHeight: 0.98,
-            fontWeight: 300,
+            fontWeight: 700,
           }}
         >
           <span className="flex flex-wrap justify-center gap-x-[0.28em]">
@@ -90,7 +90,8 @@ export function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 1.5, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-10 max-w-xl text-[0.95rem] leading-[1.85] text-foreground/75"
+          className="mt-10 max-w-xl text-[0.95rem] font-semibold leading-[1.85] text-foreground/85"
+
         >
           A private lakeview villa crafted for those who seek more than a stay — an
           experience etched in stillness, sunsets, and the quiet grandeur of Pawna Lake.
