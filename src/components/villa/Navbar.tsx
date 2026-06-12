@@ -25,11 +25,10 @@ export function Navbar() {
         initial={{ y: 0 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed inset-x-0 top-0 z-50"
+        className="fixed inset-x-0 top-0 z-50 backdrop-blur-xl backdrop-saturate-150"
         style={{
-          backgroundColor: scrolled ? "oklch(0.13 0.01 160 / 0.92)" : "transparent",
-          backdropFilter: scrolled ? "blur(14px)" : "none",
-          borderBottom: scrolled ? "1px solid var(--border)" : "1px solid transparent",
+          backgroundColor: scrolled ? "oklch(0.13 0.01 160 / 0.55)" : "oklch(0.13 0.01 160 / 0.3)",
+          borderBottom: `1px solid ${scrolled ? "var(--border)" : "rgba(255,255,255,0.08)"}`,
           transition: "background-color 0.4s ease, border-color 0.4s ease",
         }}
       >
