@@ -112,7 +112,7 @@ export function Hero() {
             <span className="transition-transform group-hover:translate-x-1">→</span>
           </a>
           <a
-            href="#about"
+            href="#gallery"
             className="group inline-flex items-center gap-3 border border-gold/40 px-8 py-4 text-[0.72rem] uppercase tracking-[0.25em] text-foreground transition-all hover:border-gold hover:text-gold"
           >
             Explore the Villa
