@@ -49,7 +49,7 @@ export function Experiences() {
                 {it.n}
               </div>
               <div className="mt-5 h-[2px] w-10 bg-gold" />
-              <h3 className="mt-5 font-display font-bold text-[1.7rem]">{it.t}</h3>
+              <h3 className="mt-5 font-display font-bold text-gold text-[1.7rem]">{it.t}</h3>
 
               <p className="mt-4 max-w-md text-[0.9rem] leading-[1.85] text-foreground/65">
                 {it.d}
