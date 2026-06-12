@@ -48,7 +48,9 @@ export function Experiences() {
               <div className="font-display text-foreground/20 text-[3.5rem] leading-none">
                 {it.n}
               </div>
-              <h3 className="mt-4 font-display text-[1.7rem]">{it.t}</h3>
+              <div className="mt-5 h-[2px] w-10 bg-gold" />
+              <h3 className="mt-5 font-display font-bold text-[1.7rem]">{it.t}</h3>
+
               <p className="mt-4 max-w-md text-[0.9rem] leading-[1.85] text-foreground/65">
                 {it.d}
               </p>
