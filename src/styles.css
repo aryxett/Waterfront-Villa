@@ -52,11 +52,11 @@
   --gold-dark: oklch(0.55 0.10 75);
   --gold-glow: oklch(0.76 0.09 80 / 0.25);
 
-  --deep: oklch(0.13 0.01 160);
-  --deep-2: oklch(0.16 0.01 160);
-  --deep-3: oklch(0.19 0.012 160);
-  --surface: oklch(0.22 0.013 160);
-  --surface-2: oklch(0.26 0.014 160);
+  --deep: oklch(0.17 0.018 165);
+  --deep-2: oklch(0.22 0.022 162);
+  --deep-3: oklch(0.22 0.022 162);
+  --surface: oklch(0.22 0.022 162);
+  --surface-2: oklch(0.25 0.024 162);
 
   --background: var(--deep);
   --foreground: oklch(0.96 0.005 100);
