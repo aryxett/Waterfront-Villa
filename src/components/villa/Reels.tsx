@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Play, Instagram, ChevronLeft, ChevronRight } from "lucide-react";
+import { Play, Pause, Instagram, ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef, useState, type MouseEvent } from "react";
 import reel1 from "@/assets/reel-1.mp4.asset.json";
 import reel2 from "@/assets/reel-2.mp4.asset.json";
@@ -8,17 +8,19 @@ import reel4 from "@/assets/reel-4.mp4.asset.json";
 import reel5 from "@/assets/reel-5.mp4.asset.json";
 
 const reels = [
-  { id: 1, title: "3 Reasons to Book Waterfront", views: "24K", video: reel1.url },
-  { id: 2, title: "Looking for the Right Villa in Lonavala?", views: "18K", video: reel2.url },
-  { id: 3, title: "POV: The Perfect Luxury Staycation", views: "31K", video: reel3.url },
-  { id: 4, title: "Villa Nights at Pawna", views: "45K", video: reel4.url },
-  { id: 5, title: "Tired? You Need a Break.", views: "12K", video: reel5.url },
+  { id: 1, title: "3 Reasons to Book Waterfront", video: reel1.url },
+  { id: 2, title: "Looking for the Right Villa in Lonavala?", video: reel2.url },
+  { id: 3, title: "POV: The Perfect Luxury Staycation", video: reel3.url },
+  { id: 4, title: "Villa Nights at Pawna", video: reel4.url },
+  { id: 5, title: "Tired? You Need a Break.", video: reel5.url },
 ];
 
 export function Reels() {
   const stripRef = useRef<HTMLDivElement>(null);
   const drag = useRef({ down: false, startX: 0, scrollLeft: 0, moved: false });
   const [grabbing, setGrabbing] = useState(false);
+  const videoRefs = useRef<Record<number, HTMLVideoElement | null>>({});
+  const [playingId, setPlayingId] = useState<number | null>(null);
 
   const onDown = (e: MouseEvent) => {
     const el = stripRef.current;
@@ -47,9 +49,31 @@ export function Reels() {
   const scrollBy = (dir: 1 | -1) => {
     const el = stripRef.current;
     if (!el) return;
-    const firstCard = el.querySelector<HTMLElement>('[data-reel-card]');
+    const firstCard = el.querySelector<HTMLElement>("[data-reel-card]");
     const step = firstCard ? firstCard.offsetWidth + 20 : 260;
     el.scrollBy({ left: dir * step, behavior: "smooth" });
+  };
+
+  const togglePlay = (id: number) => {
+    if (drag.current.moved) return;
+    const v = videoRefs.current[id];
+    if (!v) return;
+    if (playingId === id && !v.paused) {
+      v.pause();
+      setPlayingId(null);
+      return;
+    }
+    // pause others
+    Object.entries(videoRefs.current).forEach(([k, el]) => {
+      if (el && Number(k) !== id) {
+        el.pause();
+        el.muted = true;
+      }
+    });
+    v.muted = false;
+    v.currentTime = v.currentTime || 0;
+    v.play().catch(() => {});
+    setPlayingId(id);
   };
 
   return (
@@ -101,57 +125,79 @@ export function Reels() {
         }}
       >
         <style>{`section [class*="overflow-x-auto"]::-webkit-scrollbar { display: none; }`}</style>
-        {reels.map((r, i) => (
-          <motion.div
-            key={r.id}
-            initial={{ opacity: 0, x: 60 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-            data-reel-card
-            className="group relative shrink-0 overflow-hidden"
-            style={{
-              width: "min(72vw, 240px)",
-              aspectRatio: "9 / 16",
-              borderRadius: 14,
-              scrollSnapAlign: "start",
-            }}
-            onClick={(e) => {
-              if (drag.current.moved) e.preventDefault();
-            }}
-          >
-            <video
-              src={r.video}
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110 select-none pointer-events-none"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-deep via-deep/20 to-deep/30" />
+        {reels.map((r, i) => {
+          const isPlaying = playingId === r.id;
+          return (
+            <motion.div
+              key={r.id}
+              initial={{ opacity: 0, x: 60 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.7, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              data-reel-card
+              className="group relative shrink-0 overflow-hidden cursor-pointer"
+              style={{
+                width: "min(72vw, 240px)",
+                aspectRatio: "9 / 16",
+                borderRadius: 14,
+                scrollSnapAlign: "start",
+              }}
+              onClick={() => togglePlay(r.id)}
+            >
+              <video
+                ref={(el) => {
+                  videoRefs.current[r.id] = el;
+                }}
+                src={r.video}
+                autoPlay
+                loop
+                muted
+                playsInline
+                onPause={() => {
+                  if (playingId === r.id) setPlayingId(null);
+                }}
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 select-none"
+              />
+              <div
+                className={`absolute inset-0 bg-gradient-to-t from-deep via-deep/20 to-deep/30 transition-opacity duration-300 ${
+                  isPlaying ? "opacity-0" : "opacity-100"
+                }`}
+              />
 
-            {/* Play button */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gold/95 text-deep shadow-[0_10px_30px_-5px_var(--gold-glow)] transition-all duration-300 group-hover:scale-110 group-hover:shadow-[0_15px_45px_-5px_var(--gold-glow)]">
-                <Play size={20} fill="currentColor" className="ml-0.5" />
+              {/* Play / Pause button */}
+              <div
+                className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${
+                  isPlaying ? "opacity-0 group-hover:opacity-100" : "opacity-100"
+                }`}
+              >
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gold/95 text-deep shadow-[0_10px_30px_-5px_var(--gold-glow)] transition-all duration-300 group-hover:scale-110">
+                  {isPlaying ? (
+                    <Pause size={20} fill="currentColor" />
+                  ) : (
+                    <Play size={20} fill="currentColor" className="ml-0.5" />
+                  )}
+                </div>
               </div>
-            </div>
 
-            {/* Bottom overlay */}
-            <div className="absolute inset-x-0 bottom-0 p-4">
-              <div className="font-display italic text-foreground text-base leading-tight">
-                {r.title}
+              {/* Bottom overlay */}
+              <div
+                className={`absolute inset-x-0 bottom-0 p-4 transition-opacity duration-300 ${
+                  isPlaying ? "opacity-0 group-hover:opacity-100" : "opacity-100"
+                }`}
+              >
+                <div className="font-display italic text-foreground text-base leading-tight">
+                  {r.title}
+                </div>
+                <div className="mt-1 text-[0.6rem] uppercase tracking-[0.22em] text-foreground/65">
+                  @waterfront.villa
+                </div>
               </div>
-              <div className="mt-1 flex items-center justify-between text-[0.6rem] uppercase tracking-[0.22em] text-foreground/65">
-                <span>@waterfront.villa</span>
-                <span className="text-gold">{r.views} views</span>
-              </div>
-            </div>
 
-            {/* Hover gold border */}
-            <div className="pointer-events-none absolute inset-0 rounded-[14px] border border-transparent transition-colors duration-500 group-hover:border-gold/60" />
-          </motion.div>
-        ))}
+              {/* Hover gold border */}
+              <div className="pointer-events-none absolute inset-0 rounded-[14px] border border-transparent transition-colors duration-500 group-hover:border-gold/60" />
+            </motion.div>
+          );
+        })}
 
         {/* trailing spacer for snap */}
         <div className="shrink-0" style={{ width: "1px" }} />
