@@ -21,7 +21,7 @@ export function Amenities() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-border">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t-2 border-l-2 border-gold/40">
           {items.map((item, i) => (
             <motion.div
               key={item.title}
@@ -30,11 +30,11 @@ export function Amenities() {
               whileHover="wave"
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.7, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
-              className="group relative overflow-hidden border-b border-r border-border bg-deep-2 p-10 transition-colors hover:bg-surface"
+              className="group relative overflow-hidden border-b-2 border-r-2 border-gold/40 bg-deep-2 p-10 transition-colors hover:bg-surface"
             >
-              <span className="absolute left-0 top-0 h-full w-[2px] origin-top scale-y-0 bg-gold transition-transform duration-500 group-hover:scale-y-100" />
+              <span className="absolute left-0 top-0 h-full w-[3px] origin-top scale-y-0 bg-gold transition-transform duration-500 group-hover:scale-y-100" />
               <motion.div
-                className="mb-6 inline-block origin-bottom text-gold"
+                className="mb-4 inline-block origin-bottom text-gold"
                 variants={{
                   wave: {
                     rotate: [0, -12, 10, -8, 6, -4, 0],
@@ -43,9 +43,10 @@ export function Amenities() {
                   },
                 }}
               >
-                <item.icon size={32} strokeWidth={1} />
+                <item.icon size={32} strokeWidth={1.4} />
               </motion.div>
-              <h3 className="font-display text-2xl text-foreground">{item.title}</h3>
+              <div className="mb-5 h-[2px] w-10 bg-gold" />
+              <h3 className="font-display text-2xl font-bold text-gold">{item.title}</h3>
               <p className="mt-3 font-display italic text-foreground/55 text-[1.05rem]">
                 {item.line}
               </p>
