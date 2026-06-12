@@ -1,6 +1,6 @@
-import { motion } from "framer-motion";
-import { Play, Pause, Instagram, ChevronLeft, ChevronRight } from "lucide-react";
-import { useRef, useState, type MouseEvent } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Instagram, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import reel1 from "@/assets/reel-1.mp4.asset.json";
 import reel2 from "@/assets/reel-2.mp4.asset.json";
 import reel3 from "@/assets/reel-3.mp4.asset.json";
