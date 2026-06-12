@@ -12,7 +12,7 @@ import { AroundVilla } from "@/components/villa/AroundVilla";
 import { Testimonials } from "@/components/villa/Testimonials";
 import { Location } from "@/components/villa/Location";
 import { Footer } from "@/components/villa/Footer";
-import { FloatingCTA } from "@/components/villa/FloatingCTA";
+
 import heroAsset from "@/assets/villa-hero.png.asset.json";
 
 export const Route = createFileRoute("/")({
