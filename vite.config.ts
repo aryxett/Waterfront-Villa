@@ -12,4 +12,8 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Outside Lovable's own build (e.g. on Vercel CI), force the Vercel nitro preset
+  // so the deploy produces .vercel/output that Vercel can serve. Inside Lovable's
+  // build, the wrapper ignores this and keeps the Cloudflare preset.
+  nitro: { preset: "vercel" },
 });
