@@ -229,10 +229,6 @@ export function Reels() {
         )}
       </AnimatePresence>
 
-        {/* trailing spacer for snap */}
-        <div className="shrink-0" style={{ width: "1px" }} />
-      </div>
-
       <div className="mx-auto mt-12 max-w-7xl px-0">
         <div className="flex justify-center">
           <a
