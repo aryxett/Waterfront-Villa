@@ -25,7 +25,7 @@ const items = [
 
 export function Experiences() {
   return (
-    <section id="experiences" className="bg-deep-2 px-6 py-28 lg:px-10 lg:py-40">
+    <section id="experiences" className="bg-deep px-6 py-28 lg:px-10 lg:py-40">
       <div className="mx-auto max-w-7xl">
         <div className="mb-16 max-w-2xl">
           <div className="label mb-5">Experiences</div>
@@ -42,7 +42,7 @@ export function Experiences() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.7, delay: i * 0.1 }}
-              className="group relative overflow-hidden bg-deep-2 p-10 transition-colors hover:bg-surface lg:p-14"
+              className="group relative overflow-hidden bg-deep p-10 transition-colors hover:bg-deep-2 lg:p-14"
             >
               <span className="absolute left-0 top-0 h-full w-[2px] origin-top scale-y-0 bg-gold transition-transform duration-500 group-hover:scale-y-100" />
               <div className="font-display text-foreground/20 text-[3.5rem] leading-none">
