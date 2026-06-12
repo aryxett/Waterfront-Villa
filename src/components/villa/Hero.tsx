@@ -13,7 +13,7 @@ export function Hero() {
   const contentY = useTransform(scrollYProgress, [0, 0.5], [0, -60]);
   const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
-  const indicatorOpacity = useTransform(scrollYProgress, [0, 0.1], [1, 0]);
+  
 
   return (
     <section
@@ -121,28 +121,6 @@ export function Hero() {
         </motion.div>
       </motion.div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        style={{ opacity: indicatorOpacity }}
-        className="absolute bottom-10 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3"
-      >
-        <svg width="22" height="34" viewBox="0 0 22 34" fill="none">
-          <rect x="1" y="1" width="20" height="32" rx="10" stroke="var(--gold)" strokeWidth="1.2" />
-          <motion.rect
-            x="9.5"
-            y="6"
-            width="3"
-            height="6"
-            rx="1.5"
-            fill="var(--gold)"
-            animate={{ y: [6, 14, 6], opacity: [1, 0.3, 1] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </svg>
-        <span className="text-[0.6rem] uppercase tracking-[0.32em] text-foreground/50">
-          Scroll to Explore
-        </span>
-      </motion.div>
     </section>
   );
 }
