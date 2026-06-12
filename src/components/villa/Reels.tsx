@@ -218,10 +218,18 @@ export function Reels() {
               <video
                 ref={modalVideoRef}
                 src={activeReel.video}
-                autoPlay
                 loop
                 playsInline
                 controls
+                onCanPlay={(e) => {
+                  const v = e.currentTarget;
+                  v.muted = false;
+                  v.volume = 1;
+                  v.play().catch(() => {
+                    v.muted = true;
+                    v.play().catch(() => {});
+                  });
+                }}
                 className="h-full w-full object-cover bg-black"
               />
             </motion.div>
