@@ -11,7 +11,7 @@ const places = [
 
 export function AroundVilla() {
   return (
-    <section id="around" className="bg-deep px-6 py-28 lg:px-10 lg:py-40">
+    <section id="around" className="bg-deep-2 px-6 py-28 lg:px-10 lg:py-40">
       <div className="mx-auto max-w-7xl">
         <div className="mb-16 max-w-3xl">
           <div className="label mb-5">Around the Villa</div>
