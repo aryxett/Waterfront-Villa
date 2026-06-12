@@ -2,8 +2,8 @@ import { animate, motion, useInView, useMotionValue, useTransform } from "framer
 import { useEffect, useRef } from "react";
 
 const stats = [
-  { value: 226, suffix: "+", label: "Stays Hosted" },
-  { value: 8947, suffix: "", label: "Happy Guests" },
+  { value: 7, suffix: "", label: "Bedrooms" },
+  { value: 8953, suffix: "+", label: "Instagram Followers" },
   { value: "∞", label: "Infinity Pool", isText: true },
   { value: "360°", label: "Lake Views", isText: true },
 ];
