@@ -116,13 +116,24 @@ export function Navbar() {
               </a>
             </li>
           ))}
-          <li className="pt-4">
+          <li className="pt-4 flex flex-col gap-3">
             <a
-              href="#booking"
+              href="tel:8007002000"
               onClick={() => setOpen(false)}
-              className="inline-block border border-gold px-6 py-3 text-[0.7rem] uppercase tracking-[0.22em] text-gold"
+              className="inline-flex items-center gap-2 text-base text-foreground/85"
             >
-              Book Now
+              <Phone size={16} className="text-gold" />
+              +91 80070 02000
+            </a>
+            <a
+              href="https://wa.me/918007002000?text=Hi%2C%20I'd%20like%20to%20reserve%20a%20stay%20at%20Waterfront%20Villa."
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-medium text-deep"
+            >
+              <WhatsAppIcon size={16} />
+              Book on WhatsApp
             </a>
           </li>
         </ul>
