@@ -19,8 +19,8 @@ export function Reels() {
   const stripRef = useRef<HTMLDivElement>(null);
   const drag = useRef({ down: false, startX: 0, scrollLeft: 0, moved: false });
   const [grabbing, setGrabbing] = useState(false);
-  const videoRefs = useRef<Record<number, HTMLVideoElement | null>>({});
-  const [playingId, setPlayingId] = useState<number | null>(null);
+  const [openId, setOpenId] = useState<number | null>(null);
+  const modalVideoRef = useRef<HTMLVideoElement>(null);
 
   const onDown = (e: MouseEvent) => {
     const el = stripRef.current;
@@ -54,27 +54,40 @@ export function Reels() {
     el.scrollBy({ left: dir * step, behavior: "smooth" });
   };
 
-  const togglePlay = (id: number) => {
+  const openReel = (id: number) => {
     if (drag.current.moved) return;
-    const v = videoRefs.current[id];
-    if (!v) return;
-    if (playingId === id && !v.paused) {
-      v.pause();
-      setPlayingId(null);
-      return;
-    }
-    // pause others
-    Object.entries(videoRefs.current).forEach(([k, el]) => {
-      if (el && Number(k) !== id) {
-        el.pause();
-        el.muted = true;
-      }
-    });
-    v.muted = false;
-    v.currentTime = v.currentTime || 0;
-    v.play().catch(() => {});
-    setPlayingId(id);
+    setOpenId(id);
   };
+
+  const closeReel = () => setOpenId(null);
+
+  // Lock scroll + escape key when modal open
+  useEffect(() => {
+    if (openId == null) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeReel();
+    };
+    window.addEventListener("keydown", onKey);
+    // try unmuted playback
+    const v = modalVideoRef.current;
+    if (v) {
+      v.muted = false;
+      v.volume = 1;
+      v.play().catch(() => {
+        // fallback: play muted if autoplay-with-sound blocked
+        v.muted = true;
+        v.play().catch(() => {});
+      });
+    }
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [openId]);
+
+  const activeReel = reels.find((r) => r.id === openId);
 
   return (
     <section className="bg-deep-2 px-6 py-28 lg:px-10 lg:py-40">
@@ -125,79 +138,96 @@ export function Reels() {
         }}
       >
         <style>{`section [class*="overflow-x-auto"]::-webkit-scrollbar { display: none; }`}</style>
-        {reels.map((r, i) => {
-          const isPlaying = playingId === r.id;
-          return (
+        {reels.map((r, i) => (
+          <motion.div
+            key={r.id}
+            initial={{ opacity: 0, x: 60 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.7, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+            data-reel-card
+            className="group relative shrink-0 overflow-hidden cursor-pointer"
+            style={{
+              width: "min(72vw, 240px)",
+              aspectRatio: "9 / 16",
+              borderRadius: 14,
+              scrollSnapAlign: "start",
+            }}
+            onClick={() => openReel(r.id)}
+          >
+            <video
+              src={r.video}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 select-none pointer-events-none"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-deep via-deep/20 to-deep/30 opacity-90 group-hover:opacity-60 transition-opacity duration-300" />
+
+            {/* Bottom overlay */}
+            <div className="absolute inset-x-0 bottom-0 p-4">
+              <div className="font-display italic text-foreground text-base leading-tight">
+                {r.title}
+              </div>
+              <div className="mt-1 text-[0.6rem] uppercase tracking-[0.22em] text-foreground/65">
+                @waterfront.villa
+              </div>
+            </div>
+
+            {/* Hover gold border */}
+            <div className="pointer-events-none absolute inset-0 rounded-[14px] border border-transparent transition-colors duration-500 group-hover:border-gold/60" />
+          </motion.div>
+        ))}
+
+        {/* trailing spacer for snap */}
+        <div className="shrink-0" style={{ width: "1px" }} />
+      </div>
+
+      {/* Modal lightbox */}
+      <AnimatePresence>
+        {activeReel && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-deep/95 backdrop-blur-md p-4"
+            onClick={closeReel}
+          >
+            <button
+              aria-label="Close"
+              onClick={closeReel}
+              className="absolute top-5 right-5 flex h-11 w-11 items-center justify-center border border-gold/40 text-gold hover:bg-gold hover:text-deep transition-colors"
+            >
+              <X size={18} />
+            </button>
             <motion.div
-              key={r.id}
-              initial={{ opacity: 0, x: 60 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.7, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              data-reel-card
-              className="group relative shrink-0 overflow-hidden cursor-pointer"
+              initial={{ scale: 0.85, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative overflow-hidden rounded-2xl shadow-[0_30px_80px_-20px_var(--gold-glow)]"
               style={{
-                width: "min(72vw, 240px)",
                 aspectRatio: "9 / 16",
-                borderRadius: 14,
-                scrollSnapAlign: "start",
+                height: "min(90vh, 900px)",
+                maxWidth: "95vw",
               }}
-              onClick={() => togglePlay(r.id)}
             >
               <video
-                ref={(el) => {
-                  videoRefs.current[r.id] = el;
-                }}
-                src={r.video}
+                ref={modalVideoRef}
+                src={activeReel.video}
                 autoPlay
                 loop
-                muted
                 playsInline
-                onPause={() => {
-                  if (playingId === r.id) setPlayingId(null);
-                }}
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 select-none"
+                controls
+                className="h-full w-full object-cover bg-black"
               />
-              <div
-                className={`absolute inset-0 bg-gradient-to-t from-deep via-deep/20 to-deep/30 transition-opacity duration-300 ${
-                  isPlaying ? "opacity-0" : "opacity-100"
-                }`}
-              />
-
-              {/* Play / Pause button */}
-              <div
-                className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${
-                  isPlaying ? "opacity-0 group-hover:opacity-100" : "opacity-100"
-                }`}
-              >
-                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gold/95 text-deep shadow-[0_10px_30px_-5px_var(--gold-glow)] transition-all duration-300 group-hover:scale-110">
-                  {isPlaying ? (
-                    <Pause size={20} fill="currentColor" />
-                  ) : (
-                    <Play size={20} fill="currentColor" className="ml-0.5" />
-                  )}
-                </div>
-              </div>
-
-              {/* Bottom overlay */}
-              <div
-                className={`absolute inset-x-0 bottom-0 p-4 transition-opacity duration-300 ${
-                  isPlaying ? "opacity-0 group-hover:opacity-100" : "opacity-100"
-                }`}
-              >
-                <div className="font-display italic text-foreground text-base leading-tight">
-                  {r.title}
-                </div>
-                <div className="mt-1 text-[0.6rem] uppercase tracking-[0.22em] text-foreground/65">
-                  @waterfront.villa
-                </div>
-              </div>
-
-              {/* Hover gold border */}
-              <div className="pointer-events-none absolute inset-0 rounded-[14px] border border-transparent transition-colors duration-500 group-hover:border-gold/60" />
             </motion.div>
-          );
-        })}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
         {/* trailing spacer for snap */}
         <div className="shrink-0" style={{ width: "1px" }} />
