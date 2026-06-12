@@ -7,6 +7,7 @@ import { Amenities } from "@/components/villa/Amenities";
 import { Gallery } from "@/components/villa/Gallery";
 import { Reels } from "@/components/villa/Reels";
 import { Experiences } from "@/components/villa/Experiences";
+import { AroundVilla } from "@/components/villa/AroundVilla";
 
 import { Testimonials } from "@/components/villa/Testimonials";
 import { Location } from "@/components/villa/Location";
@@ -43,6 +44,8 @@ function Index() {
       <Gallery />
       <Reels />
       <Experiences />
+      <AroundVilla />
+      
       
       <Testimonials />
       <Location />
