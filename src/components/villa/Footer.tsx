@@ -53,9 +53,10 @@ export function Footer() {
         </div>
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 text-[0.65rem] uppercase tracking-[0.25em] text-foreground/45 sm:flex-row">
           <span>© 2025 Waterfront Villa</span>
-          <span>
-            Managed by <span className="text-gold">@studio.barkat</span>
+          <span className="text-gold/80 normal-case tracking-normal text-sm">
+            Luxury villas in Lonavala with private pool
           </span>
+
         </div>
       </div>
     </footer>
