@@ -62,6 +62,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <main className="bg-deep text-foreground">
+      <LoadingScreen />
       <Navbar />
       <Hero />
       <Stats />
