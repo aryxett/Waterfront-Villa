@@ -19,20 +19,34 @@ import heroAsset from "@/assets/villa-hero.png.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Waterfront Villa — Where the Lake Meets Luxury" },
+      { title: "Waterfront Villa — Luxury Lakeview Villa at Pawna Lake, Lonavala" },
       {
         name: "description",
         content:
-          "A private lakeview villa at Pawna Lake, Lonavala. Infinity pool, sunset views, and quiet luxury — two hours from Mumbai.",
+          "Book Waterfront Villa, a private luxury lakeview villa at Pawna Lake, Lonavala. Infinity pool, sunset views, private lawn & game zone — perfect weekend getaway 2 hours from Mumbai & Pune.",
       },
-      { property: "og:title", content: "Waterfront Villa — Pawna Lake, Lonavala" },
+      {
+        name: "keywords",
+        content:
+          "Pawna Lake villa, Lonavala villa, lakeview villa Lonavala, luxury villa Pawna, villa with infinity pool Lonavala, private villa Pawna Lake, weekend getaway Mumbai, villa booking Lonavala, Waterfront Villa",
+      },
+      { property: "og:title", content: "Waterfront Villa — Luxury Lakeview Villa at Pawna Lake" },
       {
         property: "og:description",
-        content: "A private lakeview villa crafted for those who seek more than a stay.",
+        content:
+          "A private lakeview villa with infinity pool and sunset views at Pawna Lake, Lonavala. Two hours from Mumbai.",
       },
       { property: "og:url", content: "/" },
       { property: "og:image", content: heroAsset.url },
+      { property: "og:image:alt", content: "Waterfront Villa overlooking Pawna Lake at twilight" },
+      { name: "twitter:title", content: "Waterfront Villa — Luxury Lakeview Villa at Pawna Lake" },
+      {
+        name: "twitter:description",
+        content:
+          "A private lakeview villa with infinity pool and sunset views at Pawna Lake, Lonavala.",
+      },
       { name: "twitter:image", content: heroAsset.url },
+      { name: "twitter:image:alt", content: "Waterfront Villa overlooking Pawna Lake at twilight" },
     ],
     links: [{ rel: "canonical", href: "/" }],
     scripts: [
@@ -41,17 +55,35 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "LodgingBusiness",
-          name: "Waterfront Villa by Aashiyaanaa",
+          "@id": "/#villa",
+          name: "Waterfront Villa",
+          alternateName: "Waterfront Villa by Aashiyaanaa",
           description:
-            "A private lakeview villa at Pawna Lake, Lonavala with infinity pool and sunset views.",
-          image: heroAsset.url,
+            "A private luxury lakeview villa at Pawna Lake, Lonavala with infinity pool, sunset views, private lawn, and game zone.",
+          image: [heroAsset.url],
+          url: "/",
+          priceRange: "₹₹₹",
           address: {
             "@type": "PostalAddress",
             addressLocality: "Lonavala",
             addressRegion: "Maharashtra",
+            postalCode: "410406",
             addressCountry: "IN",
           },
-          areaServed: "Pawna Lake, Lonavala",
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: 18.7345,
+            longitude: 73.4863,
+          },
+          areaServed: ["Pawna Lake", "Lonavala", "Mumbai", "Pune"],
+          amenityFeature: [
+            { "@type": "LocationFeatureSpecification", name: "Infinity Pool", value: true },
+            { "@type": "LocationFeatureSpecification", name: "Private Lawn", value: true },
+            { "@type": "LocationFeatureSpecification", name: "Game Zone", value: true },
+            { "@type": "LocationFeatureSpecification", name: "Terrace Lounge", value: true },
+            { "@type": "LocationFeatureSpecification", name: "Kids Play Area", value: true },
+            { "@type": "LocationFeatureSpecification", name: "Premium Interiors", value: true },
+          ],
         }),
       },
     ],
