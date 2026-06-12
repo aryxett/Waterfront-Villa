@@ -77,11 +77,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Waterfront Villa — Pawna Lake, Lonavala" },
-      { name: "description", content: "A private lakeview villa at Pawna Lake. Infinity pool, sunset views, and quiet luxury — two hours from Mumbai." },
-      { property: "og:title", content: "Waterfront Villa — Where the Lake Meets Luxury" },
-      { property: "og:description", content: "A private lakeview villa at Pawna Lake, Lonavala." },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Waterfront Villa" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -91,6 +88,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap",
+      },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Waterfront Villa",
+          description: "A private lakeview villa at Pawna Lake, Lonavala.",
+        }),
       },
     ],
   }),

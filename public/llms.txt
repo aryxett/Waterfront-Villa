@@ -1,0 +1,7 @@
+# Waterfront Villa
+
+> A private lakeview villa at Pawna Lake, Lonavala — infinity pool, sunset views, and quiet luxury two hours from Mumbai.
+
+## Pages
+
+- [Home](/): Overview of the villa, amenities, gallery, experiences, and booking.
