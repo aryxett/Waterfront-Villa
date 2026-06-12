@@ -61,12 +61,24 @@ export function Navbar() {
             ))}
           </ul>
 
-          <a
-            href="#booking"
-            className="hidden border border-gold px-5 py-2.5 text-[0.7rem] uppercase tracking-[0.22em] text-gold transition-all hover:bg-gold hover:text-deep lg:inline-block"
-          >
-            Book Now
-          </a>
+          <div className="hidden items-center gap-5 lg:flex">
+            <a
+              href="tel:8007002000"
+              className="flex items-center gap-2 text-[0.78rem] tracking-wide text-foreground/85 transition-colors hover:text-gold"
+            >
+              <Phone size={14} className="text-gold" />
+              +91 80070 02000
+            </a>
+            <a
+              href="https://wa.me/918007002000?text=Hi%2C%20I'd%20like%20to%20reserve%20a%20stay%20at%20Waterfront%20Villa."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-[0.75rem] font-medium tracking-wide text-deep transition-all hover:bg-gold/90 hover:shadow-[0_0_24px_-4px_var(--gold)]"
+            >
+              <WhatsAppIcon size={15} />
+              Book on WhatsApp
+            </a>
+          </div>
 
           <button
             aria-label="Menu"
