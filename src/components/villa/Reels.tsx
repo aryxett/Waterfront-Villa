@@ -11,7 +11,7 @@ const reels = [
   { id: 1, title: "3 Reasons to Book Waterfront", video: reel1.url },
   { id: 2, title: "Looking for the Right Villa in Lonavala?", video: reel2.url },
   { id: 3, title: "POV: The Perfect Luxury Staycation", video: reel3.url },
-  { id: 4, title: "Villa Nights at Pawna", video: reel4.url },
+  { id: 4, title: "Lakeview Mornings & Heart Garden", video: reel4.url },
   { id: 5, title: "Tired? You Need a Break.", video: reel5.url },
 ];
 
