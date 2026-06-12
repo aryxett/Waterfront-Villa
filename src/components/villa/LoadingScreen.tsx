@@ -30,20 +30,13 @@ export function LoadingScreen() {
               <span className="italic text-gold">Villa</span>
             </motion.h1>
 
-            <div className="mt-6 flex items-center gap-2">
-              <motion.span
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 1.4, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="h-[2px] w-16 origin-left bg-gold"
-              />
-              <motion.span
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 1.4, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="h-[2px] w-16 origin-left bg-gold/30"
-              />
-            </div>
+            <motion.div
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 1.2, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-6 h-[2px] w-40 origin-left bg-gold"
+            />
+
           </div>
         </motion.div>
       )}
