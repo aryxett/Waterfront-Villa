@@ -75,7 +75,7 @@ function Index() {
       <Testimonials />
       <Location />
       <Footer />
-      <FloatingCTA />
+      
     </main>
   );
 }
