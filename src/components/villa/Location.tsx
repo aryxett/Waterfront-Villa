@@ -64,7 +64,7 @@ export function Location() {
           </div>
 
           <a
-            href="https://maps.app.goo.gl/FiLLfULgUtnq1HvG9"
+            href="https://www.google.com/maps/search/?api=1&query=Waterfront+by+Aashiyaanaa+Villa+Pawna+Lake+Lonavala"
             target="_blank"
             rel="noreferrer"
             className="mt-10 inline-flex items-center gap-3 border border-gold px-7 py-3.5 text-[0.7rem] uppercase tracking-[0.25em] text-gold transition-all hover:bg-gold hover:text-deep"
