@@ -13,7 +13,7 @@ export function Hero() {
   const contentY = useTransform(scrollYProgress, [0, 0.5], [0, -60]);
   const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
-  const indicatorOpacity = useTransform(scrollYProgress, [0, 0.1], [1, 0]);
+  
 
   return (
     <section
