@@ -27,7 +27,7 @@ const items = [
 
 export function Location() {
   return (
-    <section id="location" className="px-6 py-28 lg:px-10 lg:py-40">
+    <section id="location" className="bg-deep-2 px-6 py-28 lg:px-10 lg:py-40">
       <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -53,7 +53,7 @@ export function Location() {
 
           <div className="mt-10 grid gap-px bg-border sm:grid-cols-2">
             {items.map((it) => (
-              <div key={it.title} className="bg-deep-2 p-6">
+              <div key={it.title} className="bg-deep p-6">
                 <it.icon className="text-gold mb-4" size={20} strokeWidth={1.4} />
                 <div className="text-[0.62rem] uppercase tracking-[0.25em] text-foreground/50">
                   {it.title}

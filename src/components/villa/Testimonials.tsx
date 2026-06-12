@@ -18,7 +18,7 @@ const reviews = [
 
 export function Testimonials() {
   return (
-    <section className="bg-deep-2 px-6 py-28 lg:px-10 lg:py-40">
+    <section className="bg-deep px-6 py-28 lg:px-10 lg:py-40">
       <div className="mx-auto max-w-7xl">
         <div className="mb-16 text-center">
           <div className="label mb-5">Guest Stories</div>
@@ -34,7 +34,7 @@ export function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.7, delay: i * 0.1 }}
-              className="border border-border bg-deep-2 p-9 transition-colors hover:border-gold"
+              className="border border-border bg-deep p-9 transition-colors hover:border-gold"
             >
               <div className="mb-5 flex gap-1 text-gold">
                 {Array.from({ length: 5 }).map((_, j) => (
