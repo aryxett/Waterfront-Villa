@@ -109,7 +109,6 @@ function Index() {
       <Testimonials />
       <Location />
       <Footer />
-      
     </main>
   );
 }
